@@ -1,8 +1,9 @@
-export function calculateDiscount(price, percentOff) {
-  if (percentOff > 100) {
-    throw new Error('Discount cannot exceed 100%');
-  }
-  return price - (price * percentOff / 100);
+export function divide(a, b) {
+  return a / b;
+}
+
+export function firstItemName(items) {
+  return items[0].name;
 }
 
 export function applyDiscounts(items, discounts) {
@@ -12,7 +13,7 @@ export function applyDiscounts(items, discounts) {
     const discount = discounts[i] || 0;
     results.push({
       name: item.name,
-      finalPrice: calculateDiscount(item.price, discount),
+      finalPrice: item.price * (1 - discount / 100),
     });
   }
   return results;
@@ -22,4 +23,9 @@ export function averagePrice(prices) {
   let sum = 0;
   for (const p of prices) sum += p;
   return sum / prices.length;
+}
+
+export function parsePrice(input) {
+  const n = parseInt(input);
+  return n;
 }
